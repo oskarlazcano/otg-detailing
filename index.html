@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OTG Detailing | Mobile Car Detailing in San Antonio, TX</title>
-<meta name="claude:search" content="Website for OTG Detailing, a mobile car detailing business in San Antonio. Opens with a squeegee wipe that turns a photo of a red Lamborghini from dull to glossy, then shows services, protection, a glowing map of San Antonio's service area, a swipeable gallery of real jobs on exotic cars, a quote builder that writes an Instagram message in a live phone preview, steps and FAQs. Dark, glossy look with tall condensed headlines and the logo's sky-blue accent.">
+<meta name="claude:search" content="Website for OTG Detailing, a mobile car detailing business in San Antonio. Opens with a squeegee wipe that turns a photo of a red Lamborghini from dull to glossy, then shows services, protection, a glowing map of San Antonio's service area, a swipeable gallery of real jobs on exotic cars, a quote builder that writes an Instagram message in a live phone preview. Dark, glossy look with tall condensed headlines and the logo's sky-blue accent.">
 <meta name="description" content="OTG Detailing brings detailing to your driveway, office or job site anywhere in San Antonio, TX. Weekly maintenance, mini and full details, Feynlab ceramic coating and windshield protection film. Trusted with Lamborghini, McLaren, Porsche and Maybach.">
 <meta name="theme-color" content="#060708">
 <meta property="og:title" content="OTG Detailing | Mobile Detailing in San Antonio">
@@ -66,7 +66,7 @@ img{display:block;max-width:100%}
 </style>
 <header class="nav" id="nav"><div class="w">
   <a class="mark" href="#top" aria-label="OTG Detailing home"><img src="logo.jpg" alt=""><span><b>OTG Detailing</b><small>San Antonio, TX</small></span></a>
-  <nav id="menu"><a href="#services">Services</a><a href="#work">Work</a><a href="#quote">Get a quote</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+  <nav id="menu"><a href="#services">Services</a><a href="#work">Work</a><a href="#quote">Get a quote</a><a href="#area">Service area</a></nav>
   <a class="b ice" data-contact href="#">Book now</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div></header>
@@ -173,32 +173,39 @@ img{display:block;max-width:100%}
 <!-- WORK: swipeable gallery of real jobs -->
 <style>
 .wk{background:var(--g1);border-block:1px solid var(--ln)}
-.wh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.wh{text-align:center;max-width:720px;margin:0 auto 44px}
 .wh h2{font-size:clamp(48px,7vw,96px)}
-.wh p{color:var(--mu);margin:12px 0 0;max-width:420px}
-.arr{display:flex;gap:10px}
-.arr button{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ln);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.wh p{color:var(--mu);margin:12px auto 0;max-width:460px}
+.gal{position:relative}
+.arr button{position:absolute;top:50%;z-index:2;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:1.5px solid var(--ln);background:rgba(6,7,8,.75);backdrop-filter:blur(8px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s,opacity .2s}
+.arr #prev{left:-27px}.arr #next{right:-27px}
 .arr button:hover{border-color:var(--ice);color:var(--ice)}
-.arr button:disabled{opacity:.3;cursor:default;border-color:var(--ln);color:#fff}
+.arr button:disabled{opacity:0;pointer-events:none}
 .arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rail{--pad:max(clamp(20px,4vw,48px),calc((100vw - 1280px)/2 + 48px));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 8px;scrollbar-width:none}
+.rail{--gap:18px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px}
 .rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 clamp(270px,30vw,380px);scroll-snap-align:start;margin:0;position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--g2)}
+.card{flex:0 0 calc((100% - 2*var(--gap))/3);scroll-snap-align:start;margin:0;position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--g2)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .card:hover img{transform:scale(1.04)}
 .card figcaption{position:absolute;inset:auto 0 0;padding:60px 20px 20px;background:linear-gradient(0deg,rgba(6,7,8,.92),transparent)}
 .card b{display:block;font:800 28px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
 .card span{display:block;margin-top:6px;color:var(--ice2);font-size:14px;font-weight:600}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots i{width:8px;height:8px;border-radius:999px;background:#2c323b;transition:width .3s var(--ease),background .3s}
+.dots i.on{width:26px;background:var(--ice)}
+@media(max-width:900px){.card{flex-basis:calc((100% - var(--gap))/2)}}
+@media(max-width:600px){.card{flex-basis:86%;scroll-snap-align:center}.arr{display:none}}
 .igl{display:flex;justify-content:center;margin-top:36px;padding:0 20px}
 </style>
-<section class="sec wk" id="work">
-  <div class="w wh">
-    <div><h2>Recent work</h2><p>Real jobs from around San Antonio, straight from our Instagram.</p></div>
+<section class="sec wk" id="work"><div class="w">
+  <div class="wh"><h2>Recent work</h2><p>Real jobs from around San Antonio, straight from our Instagram.</p></div>
+  <div class="gal">
+    <div class="rail" id="rail" tabindex="0" aria-label="Gallery of recent work"></div>
     <div class="arr"><button id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Next photos"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
   </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="Gallery of recent work"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
   <div class="igl"><a class="b gh" data-ig href="#">See more on Instagram</a></div>
-</section>
+</div></section>
 
 <!-- QUOTE BUILDER with live message preview -->
 <style>
@@ -259,26 +266,6 @@ img{display:block;max-width:100%}
       </div>
       <div class="under"><button class="b ice" id="send" type="button">Send this message</button><small id="hint" aria-live="polite"></small></div>
     </div>
-  </div>
-</div></section>
-
-<!-- HOW IT WORKS -->
-<style>
-.how{background:var(--g1);border-block:1px solid var(--ln)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:s}
-.step{padding:0 clamp(20px,3vw,40px);border-left:1px solid var(--ln)}
-.step:first-child{border-left:0;padding-left:0}
-.step::before{counter-increment:s;content:counter(s);display:block;font:900 clamp(90px,11vw,150px)/.8 'Big Shoulders Display',sans-serif;color:transparent;-webkit-text-stroke:1.5px #3a4350;margin-bottom:24px}
-.step h3{font-size:34px;margin-bottom:10px}
-.step p{color:var(--mu);margin:0}
-@media(max-width:860px){.steps{grid-template-columns:1fr;gap:44px}.step{border:0;padding:0}}
-</style>
-<section class="sec how" id="how"><div class="w">
-  <div class="head"><h2>How it works</h2><p>No drop-off, no waiting room. Three steps from message to clean.</p></div>
-  <div class="steps">
-    <div class="step"><h3>Send a photo</h3><p>Tell us what you need and send a picture of the car, or use the quote builder.</p></div>
-    <div class="step"><h3>Lock in a time</h3><p>You'll get a price and pick a time that works around your day.</p></div>
-    <div class="step"><h3>We pull up</h3><p>We detail it at your home, office or job site. You come back to a clean car.</p></div>
   </div>
 </div></section>
 
@@ -384,24 +371,6 @@ img{display:block;max-width:100%}
   </div>
 </div></section>
 
-<!-- FAQ -->
-<style>
-.fq{border-top:1px solid var(--ln)}
-.fq .head{grid-template-columns:1fr;text-align:center;justify-items:center}
-.fql{max-width:900px;margin:0 auto}
-details{border-bottom:1px solid var(--ln)}
-summary{cursor:pointer;list-style:none;padding:26px 56px 26px 0;font-weight:600;font-size:clamp(18px,1.8vw,21px);position:relative}
-summary::-webkit-details-marker{display:none}
-summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:2px;background:var(--ice);transition:transform .3s var(--ease)}
-summary::after{transform:rotate(90deg)}
-details[open] summary::after{transform:rotate(0)}
-details p{margin:0;padding:0 56px 26px 0;color:var(--mu)}
-</style>
-<section class="sec fq" id="faq"><div class="w">
-  <div class="head"><h2>Questions</h2></div>
-  <div class="fql" id="faqs"></div>
-</div></section>
-
 <!-- CLOSING CTA + FOOTER -->
 <style>
 .end{position:relative;overflow:hidden;isolation:isolate;padding:clamp(110px,16vw,200px) 0;text-align:center}
@@ -433,7 +402,7 @@ footer{border-top:1px solid var(--ln);padding:56px 0 40px;color:var(--mu);font-s
 <footer><div class="w">
   <div class="fg">
     <div><img class="logo" src="logo.jpg" alt="OTG Detailing logo"><p>Mobile car detailing at your home, office or job site all around San Antonio, TX.</p></div>
-    <div><h4>Explore</h4><a href="#services">Services</a><a href="#work">Recent work</a><a href="#quote">Get a quote</a><a href="#faq">FAQ</a></div>
+    <div><h4>Explore</h4><a href="#services">Services</a><a href="#work">Recent work</a><a href="#quote">Get a quote</a><a href="#area">Service area</a></div>
     <div><h4>Contact</h4><a data-ig href="#">Instagram @otgdetailing210</a><a data-dm href="#">Message on Instagram</a><a data-sms href="#" hidden>Text <span data-phone></span></a><a data-tel href="#" hidden>Call <span data-phone></span></a></div>
   </div>
   <div class="legal">© <span id="yr">2026</span> OTG Detailing. San Antonio, TX.</div>
@@ -474,13 +443,6 @@ const VEHICLES=[
   ['Truck','<path d="M4 20h48M7 20v-8l5-6h16v6h22v8"/><circle cx="15" cy="21" r="3.2"/><circle cx="41" cy="21" r="3.2"/>'],
   ['Exotic','<path d="M3 20h50M6 20v-3l10-6 14-2 16 6 6 2v3"/><circle cx="15" cy="21" r="3.2"/><circle cx="42" cy="21" r="3.2"/>']
 ];
-const FAQ=[
-  ['Do you come to me?','Yes. Mobile service all around San Antonio and the surrounding areas, at your home, office or job site.'],
-  ['How do I book?','Message us on Instagram with a photo of the car and what you need, or use the quote builder to write the message for you.'],
-  ['Do you only work on exotics?','No. Daily drivers, trucks and SUVs get the same care as the Lamborghinis on our page.'],
-  ['Do you offer ceramic coating?','Yes. We install Feynlab ceramic coating with multi-year protection, plus windshield protection film.'],
-  ['Can I set up recurring washes?','Yes. Weekly maintenance keeps it looking freshly detailed. Message us to set a schedule.']
-];
 
 /* ===== Helpers ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -503,15 +465,24 @@ $('#tick').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
 $('#pk').innerHTML=SERVICES.map(p=>`<article class="tier${p.top?' top':''}">${p.top?'<span class="flag">Most booked</span>':''}<span class="n">${p.top?'Inside and out':'Service'}</span><h3>${esc(p.name)}</h3><p class="for">${esc(p.for)}</p><ul>${p.items.map(i=>`<li>${check}<span>${esc(i)}</span></li>`).join('')}</ul><a class="b${p.top?' ice':''}" href="#quote" data-pick="${esc(p.name)}">Get a quote</a></article>`).join('');
 $('#pro').innerHTML=PROTECTION.map(([t,d])=>`<li>${check}<div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('');
 $('#rail').innerHTML=WORK.map(([f,t,s])=>`<figure class="card"><img src="${f}.jpg" alt="${esc(t)} detailed by OTG Detailing"><figcaption><b>${esc(t)}</b><span>${esc(s)}</span></figcaption></figure>`).join('');
-$('#faqs').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 
-/* ===== Gallery arrows ===== */
-const rail=$('#rail'),prev=$('#prev'),next=$('#next');
-const step=()=>rail.querySelector('.card').getBoundingClientRect().width+18;
-const upd=()=>{prev.disabled=rail.scrollLeft<8;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8};
-prev.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
-next.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next.click()}if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});
+/* ===== Gallery: arrows page by the visible width, dots show position ===== */
+const rail=$('#rail'),prev=$('#prev'),next=$('#next'),dots=$('#dots');
+const cards=()=>[...rail.children];
+const perView=()=>Math.max(1,Math.round(rail.clientWidth/cards()[0].getBoundingClientRect().width));
+const pages=()=>Math.max(1,cards().length-perView()+1);
+const cur=()=>Math.round(rail.scrollLeft/(cards()[0].getBoundingClientRect().width+18));
+const go=i=>{const c=cards()[Math.max(0,Math.min(i,cards().length-1))];rail.scrollTo({left:c.offsetLeft-rail.offsetLeft,behavior:'smooth'})};
+const upd=()=>{
+  const n=pages(),i=Math.min(cur(),n-1);
+  prev.disabled=rail.scrollLeft<8;
+  next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8;
+  if(dots.children.length!==n)dots.innerHTML='<i></i>'.repeat(n);
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+};
+prev.addEventListener('click',()=>go(cur()-1));
+next.addEventListener('click',()=>go(cur()+1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
 rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 
 /* ===== Quote builder ===== */
@@ -567,7 +538,7 @@ $$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const links=$$('#menu a');
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['services','work','quote','how','faq'].forEach(id=>spy.observe(document.getElementById(id)));
+['services','work','quote','area'].forEach(id=>spy.observe(document.getElementById(id)));
 
 /* ===== Hero wipe: once, after the photo loads ===== */
 const frame=$('#frame');
